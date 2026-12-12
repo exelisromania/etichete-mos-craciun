@@ -764,7 +764,7 @@ header{border-top:12px solid transparent;border-image:repeating-linear-gradient(
 .mall{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:3/2}.mall svg{width:100%;height:100%;border-radius:3px;display:block}
 @media(max-width:600px){.seg[data-k=style]{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.seg button.mcard{font-size:12px}}
 .wzbar{position:sticky;top:0;z-index:40;margin:4px 0 14px;padding:12px 14px 10px;background:#fffdf8ee;backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 20px -16px #0007}
-.wzbar ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);position:relative}
+.wzbar ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);position:relative}
 .wzbar ol::before,.wzbar .fill{content:"";position:absolute;left:7%;right:7%;top:17px;height:6px;border-radius:3px;background:#eadfcd}
 .wzbar .fill{right:auto;width:0;background:linear-gradient(90deg,#c8102e,#e8a33d,#1f6b3a);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
 .wzbar li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:800 12px Nunito,sans-serif;color:#9b8f7c;cursor:default}
@@ -814,10 +814,10 @@ header{border-top:12px solid transparent;border-image:repeating-linear-gradient(
 .kc .kt{font:800 16px Nunito,sans-serif}
 .kc .kd{font:600 12.5px/1.3 Nunito,sans-serif;opacity:.8}
 .seg[data-k=kind] button.kc[aria-pressed=true] .kv{background:#ffffff33}
-.wzon .ed .wz-more{display:none!important}.wzon .ed.wz-open .wz-more{display:flex!important}
 .wzmore{grid-column:1/-1;justify-self:start;background:#fff8ec;border:1.5px dashed #d8c7a8;border-radius:14px;padding:10px 14px;font:800 14px Nunito,sans-serif;color:#7a4a21;cursor:pointer;text-align:left}
 .wzmore small{display:block;font-weight:600;color:#8a7b66;font-size:12px}.wzmore.on{background:#e7f4ea;border-color:#1f6b3a;color:#1f6b3a}
 .wzon .grp-c.step{overflow:clip}
+.wzon .ed2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 @media(max-width:600px){
  .wzon .wz-cur .wznav{position:sticky;bottom:0;z-index:5;margin:4px -20px -20px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#fffdf800,#fffdf8 30%);}
  .wzon .step.go.wz-cur .wznav{background:none;position:static;margin:0}
@@ -2519,8 +2519,14 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
 
 {const H=[['hl1','ren','Sofia'],['hl2','mos','Matei'],['hl3','omzapada','Ioana'],['hl4','brad','Andra'],['hl5','sanii','Luca']];H.forEach(([id,k,nm],i)=>{seed=11+i*37;document.getElementById(id).innerHTML=`<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">${STY[k].name(nm)}</svg>`})}
 render();
-{const P=document.getElementById('pasi'),S=[...P.children].filter(x=>x.classList.contains('step'));
-const NAMES=['Model','Mărime','Tip','Bucăți','Bifă','Nume','Gata'];
+{const P=document.getElementById('pasi');
+{const st6=[...P.children].filter(x=>x.classList.contains('step'))[5],ed=st6.querySelector('.ed'),ns=document.createElement('section');ns.className='grp-c step full';
+ ns.innerHTML='<div class="sh"><span class="num c3">7</span><div><h3>De la cine vine, adresele și data</h3><p>Sunt deja completate cu Moș Crăciun și Polul Nord. Schimbă doar dacă vrei, de exemplu adresa copilului pentru eticheta de colet.</p></div></div><div class="ed ed2"></div>';
+ const e2=ns.querySelector('.ed2');[...ed.children].slice(1).forEach(c=>e2.append(c));st6.after(ns);
+ st6.querySelector('.sh p').textContent='Numele copiilor, câte unul pe rând. Fiecare nume primește eticheta lui.';st6.querySelector('h3').textContent='Scrie numele copiilor';
+ const g=P.querySelector('.step.go .num');if(g)g.textContent='8'}
+const S=[...P.children].filter(x=>x.classList.contains('step'));
+const NAMES=['Model','Mărime','Tip','Bucăți','Bifă','Nume','Adrese','Gata'];
 const bar=document.createElement('nav');bar.className='wzbar';bar.setAttribute('aria-label','Pașii');
 bar.innerHTML='<ol><span class="fill"></span>'+NAMES.map((n,i)=>`<li data-i="${i}"><b>${i+1}</b>${n}</li>`).join('')+'</ol>';
 P.parentNode.insertBefore(bar,P);document.body.classList.add('wzon');
@@ -2532,12 +2538,12 @@ const SUM=[()=>st.style==='toate'?'Toate · '+lab('cat',st.cat).replace(/ · \d+
  ()=>lab('kind',st.kind),
  ()=>st.copies==='custom'?val('cc')+' bucăți':st.copies==='1'?'1 bucată':st.copies+' bucăți',
  ()=>lab('tick',st.tick),
- ()=>{const n=names().length;return n?(n===1?names()[0]:n+' nume'):'fără nume'},()=>''];
+ ()=>{const n=names().length;return n?(n===1?names()[0]:n+' nume'):'fără nume'},()=>'de la '+(val('fFrom')||'—')+' · '+(val('fDate')||''),()=>''];
 const skip=i=>i===4&&(st.kind==='nume'||st.kind==='speciale');
 S.forEach((s,i)=>{const sh=s.querySelector('.sh');const m=document.createElement('span');m.className='wzsum';sh.append(m);
  const nv=document.createElement('div');nv.className='wznav';
- nv.innerHTML=(i<6?`<button type="button" class="wznext">${i===5?'Gata, vreau etichetele ✨':'Mai departe ➜'}</button>`:'')+(i>0?'<button type="button" class="wzback">← Înapoi</button>':'')+(i===6?'<button type="button" class="wzback wzrestart">↺ Ia-o de la capăt</button>':'')+(i===0?'<span class="wzhint">sau apasă direct pe un model</span>':'');
- if(i===6)s.querySelector('.act').after(nv);else s.append(nv);
+ nv.innerHTML=(i<7?`<button type="button" class="wznext">${i===6?'Gata, vreau etichetele ✨':'Mai departe ➜'}</button>`:'')+(i>0?'<button type="button" class="wzback">← Înapoi</button>':'')+(i===7?'<button type="button" class="wzback wzrestart">↺ Ia-o de la capăt</button>':'')+(i===0?'<span class="wzhint">sau apasă direct pe un model</span>':'');
+ if(i===7)s.querySelector('.act').after(nv);else s.append(nv);
  s.addEventListener('click',e=>{if(s.classList.contains('wz-done')){e.preventDefault();go(i,0)}},true)});
 const KD={toate:['Toate','Câte un set complet: etichetă cu nume, etichetă de colet și cele 3 autocolante.'],nume:['Cu nume','Eticheta de cadou: „Pentru Ioana, de la Moș Crăciun”. Una pentru fiecare nume.'],colet:['Colete de la Moș','Etichetă mare de colet „Poșta de la Polul Nord”, cu expeditor, destinatar și bifa Cuminte / Năzdrăvan.'],speciale:['Autocolante speciale','3 abțibilde amuzante: Fragil, A nu se deschide până pe 25 și Verificat de spiriduși.']};
 const pv=(f,pre)=>{const sv=seed,su=uid;seed=11;uid=0;let x=f();seed=sv;uid=su;return '<svg viewBox="0 0 300 200" aria-hidden="true">'+x.replace(/id="([^"]+)"/g,`id="${pre}$1"`).replace(/url\(#/g,`url(#${pre}`).replace(/href="#/g,`href="#${pre}`)+'</svg>'};
@@ -2548,11 +2554,11 @@ const kindCards=()=>{const k=st.style!=='toate'&&STY[st.style]?st.style:catKeys(
   b.innerHTML=`${vis}<span class="kt">${d[0]}</span><span class="kd">${d[1]}</span>`});
  requestAnimationFrame(()=>document.querySelectorAll('.kc text.fit').forEach(t=>{const fs=+t.dataset.fs,mx=+t.dataset.max;t.setAttribute('font-size',fs);const L=t.getComputedTextLength();if(L>mx)t.setAttribute('font-size',(fs*mx/L).toFixed(2))}))};
 let cur=0,max=0;
-const nextOf=i=>{let j=i+1;while(j<6&&skip(j))j++;return j},prevOf=i=>{let j=i-1;while(j>0&&skip(j))j--;return j};
+const nextOf=i=>{let j=i+1;while(j<7&&skip(j))j++;return j},prevOf=i=>{let j=i-1;while(j>0&&skip(j))j--;return j};
 const burst=el=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;['❄','✨','⭐','❄','🎁','✨','❄','⭐'].forEach((c,k)=>{const p=document.createElement('span');p.className='wzpop';p.textContent=c;const a=k/8*6.283;p.style.cssText=`left:${cx}px;top:${cy}px;--dx:${(Math.cos(a)*90).toFixed(0)}px;--dy:${(Math.sin(a)*70-30).toFixed(0)}px;--r:${(k*47)%360}deg`;document.body.append(p);setTimeout(()=>p.remove(),950)})};
 const paint=()=>{S.forEach((s,i)=>{s.classList.toggle('wz-cur',i===cur);s.classList.toggle('wz-done',i<cur&&!skip(i));s.classList.toggle('wz-hide',i>cur||(i<cur&&skip(i)));s.querySelector('.wzsum').innerHTML=i<cur?esc(SUM[i]())+'<i>schimbă</i>':''});
  bar.querySelectorAll('li').forEach((li,i)=>{li.className=i===cur?'cur':skip(i)?'skip':i<=max?'ok':''});
- bar.querySelector('.fill').style.width=(86*cur/6)+'%';document.body.classList.toggle('wz-show',max>=5)};
+ bar.querySelector('.fill').style.width=(86*cur/7)+'%';document.body.classList.toggle('wz-show',max>=5)};
 const go=(i,fx=1)=>{const from=S[cur];cur=i;if(i===2)kindCards();if(i>max)max=i;S[i].classList.remove('wz-cur');void S[i].offsetWidth;paint();
  if(fx&&from)burst(from.querySelector('.num')||from);
  requestAnimationFrame(()=>{const pv=[...S].slice(0,i).reverse().find(x=>!x.classList.contains('wz-hide'));const top=pv?pv.getBoundingClientRect().bottom+12:P.getBoundingClientRect().top;const y=top+scrollY-bar.offsetHeight-(innerWidth<600?8:14);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})})};
@@ -2567,8 +2573,7 @@ P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
  if(['style','size','kind','copies','tick'].includes(k))adv()});
 bar.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i;if(i<=max&&!skip(i)&&i!==cur)go(i,0)});
 document.addEventListener('input',()=>{if(cur>0)S.forEach((s,i)=>{if(i<cur)s.querySelector('.wzsum').innerHTML=esc(SUM[i]())+'<i>schimbă</i>'})});
-{const ed=S[5].querySelector('.ed');if(ed){const ch=[...ed.children].slice(1);ch.forEach(c=>c.classList.add('wz-more'));const t=document.createElement('button');t.type='button';t.className='wzmore';t.innerHTML='✎ Schimbă expeditorul, data sau adresele <small>(opțional, sunt deja completate)</small>';ed.children[0].after(t);t.addEventListener('click',()=>{ed.classList.toggle('wz-open');t.classList.toggle('on')})}}
-{const tp=S[6].querySelector('.tip');if(tp)tp.addEventListener('click',()=>tp.classList.toggle('open'))}
+{const tp=S[7].querySelector('.tip');if(tp)tp.addEventListener('click',()=>tp.classList.toggle('open'))}
 kindCards();paint();}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fit();window.__ready=1});
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>fit());
