@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="dark only">
 <title>Etichete de Moș Crăciun 🎄 200 de modele gata de printat</title>
 <meta name="description" content="Fă-ți gratuit etichete de cadou pentru Moș Crăciun: scrii numele copiilor, alegi din 200 de modele în 10 categorii și 5 mărimi, apoi descarci PDF-ul gata de printat. Plus etichete de colet „Poșta de la Polul Nord” și autocolante speciale.">
 <link rel="canonical" href="https://exelisromania.github.io/etichete-mos-craciun/v2/">
@@ -616,9 +616,9 @@
    COLOUR warm paper ground, Christmas red band, each label style brings its own colours
    TYPE Lobster display + Nunito text, Courier Prime on the parcel labels
    LAYOUT red title band, one row of controls, then A4 sheets one under another; on a phone the sheets shrink to the screen */
-:root{color-scheme:light only;--bg:light-dark(#f7f1e6,#141a16);--ink:light-dark(#2a1a1a,#f3e9e4);--mut:light-dark(#6b5853,#c2b1ab);--panel:light-dark(#fffdf9,#261c1e);--line:light-dark(#e2d3c6,#45333a);--red:#c8102e}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:light only}
+:root{color-scheme:dark only;--bg:light-dark(#f7f1e6,#141a16);--ink:light-dark(#2a1a1a,#f3e9e4);--mut:light-dark(#6b5853,#c2b1ab);--panel:light-dark(#fffdf9,#261c1e);--line:light-dark(#e2d3c6,#45333a);--red:#c8102e}
+:root[data-theme=light]{color-scheme:dark only}
+:root[data-theme=dark]{color-scheme:dark only}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -671,7 +671,7 @@ header p{margin:0;max-width:52ch;color:#e6f6ec;font-weight:600;font-size:18px}
 .prevh{font:400 30px/1.1 Lobster,cursive;margin:28px 0 0}
 @media(max-width:860px){.hgrid2{grid-template-columns:1fr}.hart{height:200px;max-width:520px}.hl4,.hl5,.string2,.tw{display:none}.steps{grid-template-columns:1fr}}
 .help{background:linear-gradient(180deg,#fff6ef,var(--bg));border-bottom:1px solid var(--line);padding-block:28px 36px}
-:root[data-theme=dark] .help{background:var(--panel)}
+.help{background:var(--panel)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .help{background:var(--panel)}}
 .hhead{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .help h2{font:400 clamp(30px,4vw,40px)/1.05 Lobster,cursive;margin:0 0 6px;color:var(--red)}
@@ -801,6 +801,16 @@ footer>span{grid-column:1/-1;max-width:none}}
 .vmod .vx:hover{background:#B57BFF}
 .vmod .vok{display:block;margin:16px auto 0;border:0;border-radius:999px;padding:11px 28px;background:#c8102e;color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer}
 footer>.wzver ul{display:none!important}
+.wzbar{background:#1d1517ee!important;border-color:#45333a!important}
+.wzbar li:not(.ok):not(.cur) b{background:#2e2326!important;border-color:#4a383d!important;color:#9c8a84!important}
+.wzbar li span,.wzbar li small{color:#b3a29c}
+.wzon .wz-cur .wznav{background:linear-gradient(#261c1e00,#261c1e 30%)!important}
+.wzon .step.go.wz-cur .wznav{background:none!important}
+.wznav .wzback,.wznav .wzhint{color:#c2b1ab}
+.wzmore{background:#2e2326;border-color:#5a454b;color:#ffd166}
+.kc:not([aria-pressed=true]) .kv{background:#ffffff12!important}
+.wzbar ol::before{background:#3a2c30!important}
+.wzsum{background:#1f6b3a33;color:#8fe0a8}.wzsum i{color:#c2b1ab}
 footer{padding-block:28px 44px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:28px}
 .credit{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
 .credit img{width:30px;height:30px;border-radius:8px}
