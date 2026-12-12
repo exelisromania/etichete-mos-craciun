@@ -744,6 +744,15 @@ footer .wzver{flex:1 1 100%;background:#fffdf8;border:1px solid var(--line);bord
 footer .wzver summary{cursor:pointer;font-weight:700;list-style:none}footer .wzver summary::-webkit-details-marker{display:none}
 footer .wzver summary::before{content:"🎄 "}footer .wzver b{color:#c8102e}footer .wzver u{color:#1f6b3a}
 footer .wzver ul{margin:10px 0 2px;padding-left:20px;display:grid;gap:5px;line-height:1.4}
+.cd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:4px 0 14px}
+.cd .cdt{flex:1 1 100%;font:800 15px Nunito,sans-serif;color:#ffe9a8;letter-spacing:.2px}
+.cdb{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:8px 6px 6px;border-radius:14px;background:#ffffff1f;border:1.5px solid #ffffff40;box-shadow:inset 0 -3px 0 #0002;backdrop-filter:blur(3px)}
+.cdb b{font:400 32px/1 Lobster,cursive;color:#fff;font-variant-numeric:tabular-nums;display:inline-block}
+.cdb b.tick{animation:cdtick .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cdtick{0%{transform:translateY(-8px) scale(.85);opacity:.3}100%{transform:none;opacity:1}}
+.cdb i{font:700 11px Nunito,sans-serif;font-style:normal;color:#e3f5ea;text-transform:uppercase;letter-spacing:.6px;margin-top:3px}
+.cd.xmas .cdb{display:none}.cd.xmas .cdt{font-size:22px}
+@media(max-width:600px){.cdb{min-width:0;flex:1}.cdb b{font-size:26px}}
 footer{padding-block:28px 44px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:28px}
 .credit{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
 .credit img{width:30px;height:30px;border-radius:8px}
@@ -872,9 +881,10 @@ header{border-top:12px solid transparent;border-image:repeating-linear-gradient(
   <div class="htext">
    <span class="kicker">✉ Poșta de la Polul Nord</span>
    <h1>Etichete de<br><span style="white-space:nowrap">Moș Crăciun</span></h1>
+   <div class="cd" id="cd" aria-live="off"><span class="cdt">🎅 Până la Crăciun mai sunt</span><span class="cdb"><b id="cdD">--</b><i>zile</i></span><span class="cdb"><b id="cdH">--</b><i>ore</i></span><span class="cdb"><b id="cdM">--</b><i>minute</i></span><span class="cdb"><b id="cdS">--</b><i>secunde</i></span></div>
    <p>Alegi un model, scrii numele copiilor și printezi etichete gata de lipit pe cadourile de sub brad. Plus etichete de colet „Poșta de la Polul Nord” și autocolante „Fragil” sau „Nu deschide până pe 25”.</p>
    <div class="hbtns"><a class="hb1" href="#pasi">Începe acum</a><button type="button" id="helpBtn" aria-expanded="false" aria-controls="help">Instrucțiuni: citește înainte</button></div>
-   <ul class="chips"><li>200 de modele în 10 categorii</li><li>5 mărimi + personalizat</li><li>PDF gata de printat</li></ul>
+   <ul class="chips"><li>200 de modele în 10 categorii</li><li>5 mărimi + personalizat</li><li>PDF gata de printat</li><li>📱 Optimizat pentru telefon</li></ul>
   </div>
   <div class="hart" aria-hidden="true"><svg class="string" viewBox="0 0 520 120" preserveAspectRatio="none"><path d="M0 20 Q260 110 520 18" stroke="#fff3c4" stroke-width="2" fill="none" opacity=".8"/></svg><div class="hl1" id="hl1"></div><div class="hl2" id="hl2"></div><div class="hl3" id="hl3"></div><svg class="string string2" viewBox="0 0 520 120" preserveAspectRatio="none"><path d="M0 30 Q260 120 520 26" stroke="#fff3c4" stroke-width="2" fill="none" opacity=".8"/></svg><div class="hl4" id="hl4"></div><div class="hl5" id="hl5"></div><span class="tw a">✦</span><span class="tw b">✦</span><span class="tw c">✦</span><span class="tw d">✦</span></div>
  </div></div>
@@ -957,6 +967,7 @@ header{border-top:12px solid transparent;border-image:repeating-linear-gradient(
  <h2 class="prevh">Foile tale</h2>
  <main id="out"></main>
  <footer><details class="wzver"><summary><b>Versiunea 2.0</b> · 12 decembrie 2026 · <u>Ce e nou</u></summary><ul>
+<li>Ceas cu numărătoare inversă până la Crăciun, sus în pagină.</li>
 <li>Pașii se deschid pe rând, animat: alegi, apoi se deschide singur pasul următor.</li>
 <li>Bară de progres sus, cu toți cei 8 pași. Apeși pe un pas făcut ca să te întorci la el.</li>
 <li>Pașii terminați se strâng într-un rând cu alegerea ta, de exemplu „✓ Ren în carouri”.</li>
@@ -2589,6 +2600,8 @@ bar.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;c
 document.addEventListener('input',()=>{if(cur>0)S.forEach((s,i)=>{if(i<cur)s.querySelector('.wzsum').innerHTML=esc(SUM[i]())+'<i>schimbă</i>'})});
 {const tp=S[7].querySelector('.tip');if(tp)tp.addEventListener('click',()=>tp.classList.toggle('open'))}
 kindCards();paint();}
+{const el=document.getElementById('cd'),Y=new Date().getFullYear(),now0=new Date();const T=new Date((now0.getMonth()===11&&now0.getDate()>26)?Y+1:Y,11,25,0,0,0);const pad=n=>String(n).padStart(2,'0');const set=(id,v)=>{const b=document.getElementById(id);if(b.textContent!==v){b.textContent=v;b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}};
+ const t=()=>{const ms=T-new Date();if(ms<=0){el.classList.add('xmas');el.querySelector('.cdt').textContent='🎄 Crăciun fericit! Moș Crăciun a ajuns!';return}const s=Math.floor(ms/1000);set('cdD',String(Math.floor(s/86400)));set('cdH',pad(Math.floor(s%86400/3600)));set('cdM',pad(Math.floor(s%3600/60)));set('cdS',pad(s%60))};t();setInterval(t,1000)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fit();window.__ready=1});
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>fit());
 }
