@@ -786,6 +786,21 @@ footer>.wzver,footer>.credit.ec{max-width:none;height:100%}
 footer>.wzver{display:flex;flex-direction:column;justify-content:center;padding:16px 22px}
 footer>.wzver summary{font-size:15px}
 footer>span{grid-column:1/-1;max-width:none}}
+.vmod{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:#0a0714b3;backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.vmod.on{opacity:1}
+.vmod .vbox{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:#120D1F;color:#e6def8;border:1px solid #3a2d5c;border-radius:22px;padding:24px 24px 20px;box-shadow:0 30px 60px -20px #000;transform:translateY(24px) scale(.94);transition:transform .35s cubic-bezier(.2,1.4,.4,1);font:500 15px/1.45 Nunito,sans-serif;text-align:left}
+.vmod.on .vbox{transform:none}
+.vmod h3{margin:0 0 4px;padding-right:40px;font:900 22px Nunito,sans-serif;color:#fff}
+.vmod h3 b{color:#ff6b7f}
+.vmod .vdt{margin:0 0 14px;color:#a99cc8;font-size:13px}
+.vmod ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vmod li{display:flex;gap:10px;align-items:flex-start;background:#ffffff0a;border:1px solid #ffffff12;border-radius:12px;padding:7px 12px;font-size:14px;opacity:0;transform:translateX(-10px);animation:vli .4s ease forwards}
+.vmod li::before{content:"✨";flex:0 0 auto}
+@keyframes vli{to{opacity:1;transform:none}}
+.vmod .vx{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff14;color:#fff;font-size:20px;cursor:pointer;line-height:36px;padding:0}
+.vmod .vx:hover{background:#B57BFF}
+.vmod .vok{display:block;margin:16px auto 0;border:0;border-radius:999px;padding:11px 28px;background:#c8102e;color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer}
+footer>.wzver ul{display:none!important}
 footer{padding-block:28px 44px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:28px}
 .credit{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
 .credit img{width:30px;height:30px;border-radius:8px}
@@ -2635,6 +2650,15 @@ document.addEventListener('input',()=>{if(cur>0)S.forEach((s,i)=>{if(i<cur)s.que
 kindCards();paint();}
 {const el=document.getElementById('cd'),Y=new Date().getFullYear(),now0=new Date();const T=new Date((now0.getMonth()===11&&now0.getDate()>26)?Y+1:Y,11,25,0,0,0);const pad=n=>String(n).padStart(2,'0');const set=(id,v)=>{const b=document.getElementById(id);if(b.textContent!==v){b.textContent=v;b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}};
  const t=()=>{const ms=T-new Date();if(ms<=0){el.classList.add('xmas');el.querySelector('.cdt').textContent='🎄 Crăciun fericit! Moș Crăciun a ajuns!';return}const s=Math.floor(ms/1000);set('cdD',String(Math.floor(s/86400)));set('cdH',pad(Math.floor(s%86400/3600)));set('cdM',pad(Math.floor(s%3600/60)));set('cdS',pad(s%60))};t();setInterval(t,1000)}
+(function(){const d=document.querySelector('footer .wzver');if(!d)return;const sm=d.querySelector('summary'),ul=d.querySelector('ul');
+function open(){const m=document.createElement('div');m.className='vmod';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+m.innerHTML='<div class="vbox"><button class="vx" aria-label="Închide">×</button><h3>🎄 Ce e nou în <b>versiunea 2.0</b></h3><p class="vdt">12 decembrie 2026</p><ul>'+ul.innerHTML+'</ul><button class="vok">Am înțeles, mulțumesc!</button></div>';
+m.querySelectorAll('li').forEach((li,i)=>li.style.animationDelay=(120+i*60)+'ms');
+document.body.appendChild(m);const ov=document.body.style.overflow;document.body.style.overflow='hidden';requestAnimationFrame(()=>m.classList.add('on'));
+const close=()=>{m.classList.remove('on');document.body.style.overflow=ov;document.removeEventListener('keydown',k);setTimeout(()=>m.remove(),260);sm.focus()};
+const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
+m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.vx,.vok'))close()});m.querySelector('.vx').focus({preventScroll:true});m.querySelector('.vbox').scrollTop=0}
+sm.addEventListener('click',e=>{e.preventDefault();d.open=false;open()})})();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fit();window.__ready=1});
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>fit());
 }
