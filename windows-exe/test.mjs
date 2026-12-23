@@ -17,7 +17,11 @@ async function start(){
  return {p,ev,exited:()=>code};
 }
 const title=()=>execFileSync('powershell',['-NoProfile','-Command',`[Console]::OutputEncoding=[Text.Encoding]::UTF8;(Get-Process -Name '${path.basename(exe,'.exe')}').MainWindowTitle`]).toString().trim();
-let a=await start();
+const diag=async()=>{
+ try{shot('0-eroare')}catch(e){console.log('captura:',e.message)}
+ try{console.log('tinte:',JSON.stringify((await targets()).map(t=>[t.type,t.url])))}catch(e){console.log('CDP:',e.message,e.cause?.code)}
+ console.log(execFileSync('powershell',['-NoProfile','-File','diag.ps1']).toString())};
+let a=await start().catch(async e=>{await diag();throw e});
 console.log('fereastra:',title(),'| url:',await a.ev('location.href'),'| etichete:',await a.ev(`document.querySelectorAll('.lab svg').length`));
 await sleep(2500);shot('1-pornire');
 await a.ev(`(()=>{const e=document.getElementById('fNames');e.value='Ștefania\\nMatei';e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
