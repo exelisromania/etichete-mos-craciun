@@ -38,6 +38,9 @@ await sleep(1500);a.p.kill();await until('închidere',()=>a.exited()!==null||a.p
 a=await start();
 const names=await a.ev(`document.getElementById('fNames').value`);console.log('după repornire:',JSON.stringify(names));
 if(names!=='Ștefania\nMatei')throw Error('datele nu s-au păstrat');
+// v2 merge pe pași: butonul de printare apare la ultimul.
+for(let i=0;i<8&&!await a.ev(`document.getElementById('pr').offsetParent!==null`);i++){await a.ev(`[...document.querySelectorAll('.wznext')].find(b=>b.offsetParent)?.click()`);await sleep(700)}
+if(!await a.ev(`document.getElementById('pr').offsetParent!==null`))throw Error('butonul de printare nu e vizibil');
 a.ev(`setTimeout(()=>document.getElementById('pr').click(),0)`);
 await until('previzualizare printare',async()=>(await targets()).some(t=>/print/i.test(t.url)),20).then(()=>console.log('printare: previzualizarea s-a deschis'),e=>console.log('printare: neconfirmat prin CDP, vezi captura'));
 await sleep(4000);shot('3-printare');a.p.kill();toLog();console.log('OK');process.exit(0);
