@@ -4,10 +4,11 @@ import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
 const exe=path.resolve(process.argv[2]),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dl=path.join(os.homedir(),'Downloads');fs.mkdirSync(dl,{recursive:true});fs.mkdirSync('shots',{recursive:true});
 const until=async(what,f,s=40)=>{for(let i=0;i<s*2;i++){try{const v=await f();if(v)return v}catch{}await sleep(500)}throw Error('timeout: '+what)};
-const shot=n=>execFileSync('powershell',['-NoProfile','-Command',`Add-Type -A System.Windows.Forms,System.Drawing;$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$i=New-Object Drawing.Bitmap $b.Width,$b.Height;[Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size);$i.Save('${path.resolve('shots',n)}.jpg',[Drawing.Imaging.ImageFormat]::Jpeg)`]);
+const shot=n=>execFileSync('powershell',['-NoProfile','-Command',`Add-Type -A System.Windows.Forms,System.Drawing;$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$i=New-Object Drawing.Bitmap $b.Width,$b.Height;[Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size);$s=New-Object Drawing.Bitmap $i,960,([int](960*$b.Height/$b.Width));$s.Save('${path.resolve('shots',n)}.jpg',[Drawing.Imaging.ImageFormat]::Jpeg)`]);
+const toLog=()=>{for(const f of fs.readdirSync('shots').filter(f=>f.endsWith('.jpg')))console.log(`IMG ${f} ${fs.readFileSync('shots/'+f).toString('base64')}`)};
 const targets=async()=>(await fetch('http://127.0.0.1:9333/json')).json();
 async function start(){
- const p=spawn(exe,{env:{...process.env,WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:'--remote-debugging-port=9333'}});
+ const p=spawn(exe,{stdio:'ignore'});
  let code=null;p.on('exit',c=>code=c);
  const t=await until('pagina',async()=>(await targets()).find(t=>t.type==='page'&&t.url.endsWith('app.html')));
  const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});
@@ -20,7 +21,7 @@ const title=()=>execFileSync('powershell',['-NoProfile','-Command',`[Console]::O
 const diag=async()=>{
  try{shot('0-eroare')}catch(e){console.log('captura:',e.message)}
  try{console.log('tinte:',JSON.stringify((await targets()).map(t=>[t.type,t.url])))}catch(e){console.log('CDP:',e.message,e.cause?.code)}
- console.log(execFileSync('powershell',['-NoProfile','-File','diag.ps1']).toString())};
+ console.log(execFileSync('powershell',['-NoProfile','-File','diag.ps1']).toString());toLog()};
 let a=await start().catch(async e=>{await diag();throw e});
 console.log('fereastra:',title(),'| url:',await a.ev('location.href'),'| etichete:',await a.ev(`document.querySelectorAll('.lab svg').length`));
 await sleep(2500);shot('1-pornire');
@@ -39,4 +40,4 @@ const names=await a.ev(`document.getElementById('fNames').value`);console.log('d
 if(names!=='Ștefania\nMatei')throw Error('datele nu s-au păstrat');
 a.ev(`setTimeout(()=>document.getElementById('pr').click(),0)`);
 await until('previzualizare printare',async()=>(await targets()).some(t=>/print/i.test(t.url)),20).then(()=>console.log('printare: previzualizarea s-a deschis'),e=>console.log('printare: neconfirmat prin CDP, vezi captura'));
-await sleep(4000);shot('3-printare');a.p.kill();console.log('OK');process.exit(0);
+await sleep(4000);shot('3-printare');a.p.kill();toLog();console.log('OK');process.exit(0);

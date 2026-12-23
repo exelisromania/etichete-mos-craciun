@@ -25,6 +25,13 @@ jobs:
       - run: go install github.com/tc-hib/go-winres@v0.3.3 && ./build.sh
       - name: Același fișier ca cel livrat
         run: cd dist && sha256sum -c ../expected.sha256
+      - name: Port de depanare pentru test
+        # WebView2 ignoră variabila de mediu când procesul e elevat, cum e pe runner; politica din HKLM e citită.
+        shell: powershell
+        run: |
+          $k='HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item $k -Force | Out-Null
+          New-ItemProperty $k -Name '*' -Value '--remote-debugging-port=9333' -Force | Out-Null
       - run: node test.mjs dist/${{ matrix.exe }}.exe
       - uses: actions/upload-artifact@v4
         if: always()
