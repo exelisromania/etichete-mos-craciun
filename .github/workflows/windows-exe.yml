@@ -1,0 +1,31 @@
+name: windows-exe
+on:
+  push:
+    paths: ['windows-exe/**', '.github/workflows/windows-exe.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        exe: [Etichete-Mos-Nicolae, Etichete-Mos-Craciun-v1, Etichete-Mos-Craciun-v2-animat]
+    defaults:
+      run: {shell: bash, working-directory: windows-exe}
+    steps:
+      - run: git config --global core.autocrlf false
+        working-directory: .
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version-file: windows-exe/go.mod, cache-dependency-path: windows-exe/go.sum}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: go install github.com/tc-hib/go-winres@v0.3.3 && ./build.sh
+      - name: Același fișier ca cel livrat
+        run: cd dist && sha256sum -c ../expected.sha256
+      - run: node test.mjs dist/${{ matrix.exe }}.exe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'capturi-${{ matrix.exe }}', path: windows-exe/shots}

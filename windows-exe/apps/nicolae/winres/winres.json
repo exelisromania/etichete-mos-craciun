@@ -1,0 +1,8 @@
+{
+  "RT_GROUP_ICON": {"#1": {"0000": ["../icon256.png","../icon128.png","../icon64.png","../icon48.png","../icon32.png","../icon16.png"]}},
+  "RT_MANIFEST": {"#1": {"0409": {"identity": {"name": "ExelisCode.Etichete-Mos-Nicolae", "version": "1.0.0.0"}, "description": "Etichete de Moș Nicolae",
+    "minimum-os": "win10", "execution-level": "as invoker", "dpi-awareness": "per monitor v2", "use-common-controls-v6": true, "long-path-aware": true}}},
+  "RT_VERSION": {"#1": {"0000": {"fixed": {"file_version": "1.0.0.0", "product_version": "1.0.0.0"},
+    "info": {"0418": {"CompanyName": "Exelis Code", "FileDescription": "Etichete de Moș Nicolae", "ProductName": "Etichete de Moș Nicolae", "FileVersion": "1.0", "ProductVersion": "1.0",
+      "LegalCopyright": "© 2026 Radu Andrei", "OriginalFilename": "Etichete-Mos-Nicolae.exe"}}}}}
+}
